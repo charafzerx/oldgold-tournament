@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old&Gold - Free Fire Tournament</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #FFD700;
+            --gold-dark: #B8860B;
+            --gold-light: #F4E4BC;
+            --black-bg: #0a0a0a;
+            --black-secondary: #1a1a1a;
+            --black-tertiary: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--black-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-dark);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .admin-link {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gold-dark);
+            border-radius: 4px;
+        }
+
+        .hero {
+            margin-top: 70px;
+            min-height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--gold-primary), #fff, var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold-dark);
+            padding: 1.5rem;
+            min-width: 100px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .countdown-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            font-weight: 900;
+        }
+
+        .countdown-label {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+            color: var(--black-bg);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-primary);
+            color: var(--black-bg);
+        }
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+        }
+
+        .prizes {
+            background: var(--black-secondary);
+        }
+
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .prize-card {
+            background: linear-gradient(135deg, var(--black-tertiary), var(--black-bg));
+            border: 2px solid var(--gold-dark);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+        }
+
+        .prize-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .prize-rank {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+
+        .prize-card:first-child .prize-rank {
+            color: var(--gold-primary);
+            font-size: 4rem;
+        }
+
+        .prize-amount {
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .prize-card:first-child {
+            border-color: var(--gold-primary);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), var(--black-bg));
+        }
+
+        .registration {
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9));
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--black-secondary);
+            padding: 3rem;
+            border: 2px solid var(--gold-dark);
+            position: relative;
+        }
+
+        .form-container::before {
+            content: 'REGISTRATION';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--black-bg);
+            padding: 0 1rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black-bg);
+            border: 1px solid var(--gold-dark);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+            border: none;
+            color: var(--black-bg);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-radius: 4px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,.3);
+            border-radius: 50%;
+            border-top-color: #000;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: var(--black-secondary);
+            border-top: 3px solid var(--gold-dark);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--black-tertiary);
+            border: 1px solid var(--gold-dark);
+            color: var(--gold-primary);
+            line-height: 50px;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold-primary);
+            color: var(--black-bg);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 3rem 5%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Old&Gold</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#prizes">Prizes</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Old&Gold Tournament</h1>
+            <p>The Ultimate Free Fire Championship</p>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <a href="#register" class="btn">Join Tournament</a>
+            <a href="admin.html" class="btn btn-outline"><i class="fas fa-cog"></i> Admin Panel</a>
+        </div>
+    </section>
+
+    <section class="prizes" id="prizes">
+        <h2 class="section-title">Prize Pool</h2>
+        <div class="prize-grid">
+            <div class="prize-card">
+                <div class="prize-rank"><i class="fas fa-crown"></i> 1st</div>
+                <div class="prize-amount">$5,000</div>
+                <p>+ Exclusive Champion Title</p>
+            </div>
+            <div class="prize-card">
+                <div class="prize-rank">2nd</div>
+                <div class="prize-amount">$2,500</div>
+                <p>+ Premium Skins</p>
+            </div>
+            <div class="prize-card">
+                <div class="prize-rank">3rd</div>
+                <div class="prize-amount">$1,000</div>
+                <p>+ Diamond Bundle</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="registration" id="register">
+        <h2 class="section-title">Register Your Team</h2>
+        <div class="form-container">
+            <div class="success-message" id="successMsg">
+                <i class="fas fa-check-circle"></i> Registration Successful! Data saved.
+            </div>
+            
+            <form id="tournamentForm">
+                <div class="form-group">
+                    <label>Team Name *</label>
+                    <input type="text" id="teamName" required placeholder="Enter team name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Discord ID *</label>
+                    <input type="text" id="discordId" required placeholder="Username#0000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Region *</label>
+                    <select id="region" required>
+                        <option value="">Select Region</option>
+                        <option value="NA">North America</option>
+                        <option value="SA">South America</option>
+                        <option value="EU">Europe</option>
+                        <option value="ASIA">Asia</option>
+                        <option value="MEA">Middle East & Africa</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Player IDs (4 members) *</label>
+                    <input type="text" id="playerIds" required placeholder="ID1, ID2, ID3, ID4">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Registration
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="color: #666;">&copy; 2024 Old&Gold Tournament. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 14);
+
+        function updateCountdown() {
+            const distance = targetDate - new Date();
+            document.getElementById('days').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById('hours').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Form Submission - Simplified and Fixed
+        document.getElementById('tournamentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Saving... <span class="loading"></span>';
+            btn.disabled = true;
+
+            // Get values
+            const teamName = document.getElementById('teamName').value.trim();
+            const discordId = document.getElementById('discordId').value.trim();
+            const region = document.getElementById('region').value;
+            const playerIds = document.getElementById('playerIds').value.trim();
+
+            // Create registration object
+            const registration = {
+                id: Date.now(),
+                teamName: teamName,
+                discordId: discordId,
+                region: region,
+                playerIds: playerIds,
+                status: 'pending',
+                timestamp: new Date().toISOString(),
+                submittedAt: new Date().toLocaleString()
+            };
+
+            console.log('Saving registration:', registration);
+
+            try {
+                // Get existing data or create empty array
+                let registrations = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+                
+                // Add new registration
+                registrations.push(registration);
+                
+                // Save back to localStorage
+                localStorage.setItem('tournamentRegistrations', JSON.stringify(registrations));
+                
+                console.log('Saved! Total registrations:', registrations.length);
+                
+                // Show success
+                document.getElementById('successMsg').style.display = 'block';
+                
+                // Reset form
+                document.getElementById('tournamentForm').reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMsg').style.display = 'none';
+                }, 5000);
+                
+            } catch (error) {
+                console.error('Error saving:', error);
+                alert('Error saving registration: ' + error.message);
+            }
+            
+            // Reset button
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

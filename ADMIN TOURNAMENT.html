@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old&Gold - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #FFD700;
+            --gold-dark: #B8860B;
+            --gold-light: #F4E4BC;
+            --black-bg: #0a0a0a;
+            --black-secondary: #1a1a1a;
+            --black-tertiary: #2d2d2d;
+            --danger: #dc3545;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--black-bg);
+            color: #ffffff;
+        }
+
+        .login-screen {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .login-box {
+            background: var(--black-secondary);
+            border: 2px solid var(--gold-dark);
+            padding: 3rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black-bg);
+            border: 1px solid var(--gold-dark);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+            border: none;
+            color: var(--black-bg);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 1.5rem;
+            color: var(--gold-dark);
+            text-decoration: none;
+        }
+
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--black-secondary);
+            border-right: 2px solid var(--gold-dark);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--gold-dark);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--gold-primary);
+        }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold-dark);
+            color: var(--gold-light);
+            font-size: 0.8rem;
+            border-radius: 20px;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            padding: 1rem 2rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--gold-primary);
+            border-left-color: var(--gold-primary);
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gold-dark);
+        }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--black-secondary);
+            border: 1px solid var(--gold-dark);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .stat-label {
+            color: #aaa;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-top: 0.5rem;
+        }
+
+        .data-table {
+            background: var(--black-secondary);
+            border: 1px solid var(--gold-dark);
+            overflow-x: auto;
+        }
+
+        .table-controls {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gold-dark);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            background: var(--black-bg);
+            border: 1px solid var(--gold-dark);
+            color: #fff;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-dark);
+        }
+
+        .btn-refresh {
+            padding: 0.5rem 1rem;
+            background: var(--gold-dark);
+            border: none;
+            color: var(--black-bg);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-test {
+            padding: 0.5rem 1rem;
+            background: var(--success);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--gold-dark);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--black-tertiary);
+            color: #ddd;
+        }
+
+        tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+        .status-approved { background: rgba(40, 167, 69, 0.2); color: var(--success); border: 1px solid var(--success); }
+        .status-rejected { background: rgba(220, 53, 69, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--gold-dark);
+            background: transparent;
+            color: var(--gold-light);
+            cursor: pointer;
+            margin-right: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: var(--gold-primary);
+            color: var(--black-bg);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--black-secondary);
+            border: 2px solid var(--gold-primary);
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gold-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--gold-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--black-tertiary);
+        }
+
+        .detail-label {
+            width: 120px;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .status-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .status-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-approve { background: var(--success); color: #fff; }
+        .btn-reject { background: var(--danger); color: #fff; }
+        .btn-pending { background: var(--warning); color: #000; }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold-dark);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            color: var(--gold-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="login-logo">Old&Gold</div>
+            <div style="color: var(--gold-light); margin-bottom: 2rem; font-size: 0.9rem;">ADMIN PANEL</div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" value="admin" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <a href="index.html" class="back-link">← Back to Tournament Site</a>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">Old&Gold</div>
+                <span class="admin-badge"><i class="fas fa-shield-alt"></i> ADMIN</span>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-item active" onclick="loadData()">
+                    <i class="fas fa-users"></i> Registrations
+                </div>
+                <div class="nav-item" onclick="addTestData()">
+                    <i class="fas fa-plus"></i> Add Test Data
+                </div>
+                <div class="nav-item" onclick="exportToCSV()">
+                    <i class="fas fa-download"></i> Export CSV
+                </div>
+                <div class="nav-item" onclick="window.location.href='index.html'">
+                    <i class="fas fa-external-link-alt"></i> View Website
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">Tournament Registrations</h1>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <div class="info-box" id="infoBox">
+                <i class="fas fa-info-circle"></i> <span id="infoText">Loading...</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Teams</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value" id="pendingCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Approved</div>
+                    <div class="stat-value" id="approvedCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rejected</div>
+                    <div class="stat-value" id="rejectedCount">0</div>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search teams..." onkeyup="loadData()">
+                    </div>
+                    <select style="padding: 0.5rem; background: var(--black-bg); border: 1px solid var(--gold-dark); color: #fff;" id="statusFilter" onchange="loadData()">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <button class="btn-refresh" onclick="loadData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Team Name</th>
+                            <th>Discord</th>
+                            <th>Region</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data loads here -->
+                    </tbody>
+                </table>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Registrations Found</h3>
+                    <p>No data in localStorage. Register a team on the main page first.</p>
+                    <button onclick="addTestData()" style="margin-top: 1rem; padding: 0.75rem 1.5rem; background: var(--gold-dark); border: none; color: #000; cursor: pointer; font-weight: 700;">
+                        <i class="fas fa-plus"></i> Add Test Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Team Details</h3>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Check if already logged in
+        if(localStorage.getItem('adminSession') === 'true') {
+            showDashboard();
+        }
+
+        // Login Handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if(user === 'admin' && pass === 'gold123') {
+                localStorage.setItem('adminSession', 'true');
+                showDashboard();
+            } else {
+                alert('Invalid credentials!');
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadData();
+            
+            // Auto refresh every 3 seconds
+            setInterval(loadData, 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('adminSession');
+            location.reload();
+        }
+
+        function loadData() {
+            console.log('Loading data from localStorage...');
+            
+            let data = [];
+            try {
+                const stored = localStorage.getItem('tournamentRegistrations');
+                console.log('Raw data from storage:', stored);
+                
+                if(stored && stored !== 'null' && stored !== 'undefined') {
+                    data = JSON.parse(stored);
+                    console.log('Parsed data:', data);
+                    document.getElementById('infoText').textContent = `Found ${data.length} registration(s) in database`;
+                } else {
+                    console.log('No data found in localStorage');
+                    document.getElementById('infoText').textContent = 'No data found. Register a team on the main site first.';
+                }
+            } catch(e) {
+                console.error('Error reading localStorage:', e);
+                document.getElementById('infoText').textContent = 'Error reading data: ' + e.message;
+            }
+
+            // Update stats
+            document.getElementById('totalCount').textContent = data.length;
+            document.getElementById('pendingCount').textContent = data.filter(d => d.status === 'pending').length;
+            document.getElementById('approvedCount').textContent = data.filter(d => d.status === 'approved').length;
+            document.getElementById('rejectedCount').textContent = data.filter(d => d.status === 'rejected').length;
+
+            // Apply filters
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = data;
+            if(statusFilter !== 'all') {
+                filtered = filtered.filter(d => d.status === statusFilter);
+            }
+            if(searchTerm) {
+                filtered = filtered.filter(d => 
+                    d.teamName && d.teamName.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderTable(filtered);
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            const table = document.getElementById('dataTable');
+
+            if(!data || data.length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            table.style.display = 'table';
+            emptyState.style.display = 'none';
+
+            tbody.innerHTML = data.map((item) => `
+                <tr>
+                    <td>#${String(item.id).slice(-6)}</td>
+                    <td><strong>${escapeHtml(item.teamName)}</strong></td>
+                    <td>${escapeHtml(item.discordId)}</td>
+                    <td>${item.region}</td>
+                    <td><span class="status status-${item.status || 'pending'}">${item.status || 'pending'}</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewDetails(${item.id})" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn delete" onclick="deleteEntry(${item.id})" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function escapeHtml(text) {
+            if(!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function addTestData() {
+            const testData = {
+                id: Date.now(),
+                teamName: 'Test Team ' + Math.floor(Math.random() * 1000),
+                discordId: 'TestUser#1234',
+                region: 'NA',
+                playerIds: '12345, 67890, 11111, 22222',
+                status: 'pending',
+                timestamp: new Date().toISOString(),
+                submittedAt: new Date().toLocaleString()
+            };
+            
+            let registrations = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+            registrations.push(testData);
+            localStorage.setItem('tournamentRegistrations', JSON.stringify(registrations));
+            
+            alert('Test data added! Refreshing...');
+            loadData();
+        }
+
+        function viewDetails(id) {
+            const data = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+            const item = data.find(d => d.id === id);
+            
+            if(!item) {
+                alert('Item not found');
+                return;
+            }
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Team Name:</div>
+                    <div class="detail-value">${escapeHtml(item.teamName)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Discord ID:</div>
+                    <div class="detail-value">${escapeHtml(item.discordId)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Region:</div>
+                    <div class="detail-value">${item.region}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Player IDs:</div>
+                    <div class="detail-value" style="font-family: monospace; background: rgba(0,0,0,0.3); padding: 0.5rem;">${escapeHtml(item.playerIds)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Submitted:</div>
+                    <div class="detail-value">${item.submittedAt}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value"><span class="status status-${item.status || 'pending'}">${item.status || 'pending'}</span></div>
+                </div>
+                
+                <div class="status-actions">
+                    <button class="status-btn btn-pending" onclick="updateStatus(${item.id}, 'pending')">Pending</button>
+                    <button class="status-btn btn-approve" onclick="updateStatus(${item.id}, 'approved')">Approve</button>
+                    <button class="status-btn btn-reject" onclick="updateStatus(${item.id}, 'rejected')">Reject</button>
+                </div>
+            `;
+            
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function updateStatus(id, status) {
+            let data = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+            const index = data.findIndex(d => d.id === id);
+            
+            if(index !== -1) {
+                data[index].status = status;
+                localStorage.setItem('tournamentRegistrations', JSON.stringify(data));
+                loadData();
+                closeModal();
+            }
+        }
+
+        function deleteEntry(id) {
+            if(confirm('Delete this registration?')) {
+                let data = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+                data = data.filter(d => d.id !== id);
+                localStorage.setItem('tournamentRegistrations', JSON.stringify(data));
+                loadData();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function exportToCSV() {
+            const data = JSON.parse(localStorage.getItem('tournamentRegistrations')) || [];
+            if(data.length === 0) {
+                alert('No data to export');
+                return;
+            }
+            
+            const csv = [
+                ['Team Name', 'Discord ID', 'Region', 'Player IDs', 'Status', 'Submitted'].join(','),
+                ...data.map(d => [
+                    `"${(d.teamName || '').replace(/"/g, '""')}"`,
+                    `"${(d.discordId || '').replace(/"/g, '""')}"`,
+                    d.region,
+                    `"${(d.playerIds || '').replace(/"/g, '""')}"`,
+                    d.status,
+                    d.submittedAt
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `registrations_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Close modal on outside click
+        window.onclick = function(e) {
+            const modal = document.getElementById('detailModal');
+            if(e.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
